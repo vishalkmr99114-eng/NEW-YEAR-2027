@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy New Year 2027, Moto! 🌹 - From Vishal</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        /* Reset & Base Theme: Midnight Sapphire & Rose Gold */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at 15% 15%, #1e293b 0%, #0f172a 50%, #020617 100%);
+            color: #f8fafc;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 68px 16px 80px 16px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* Ambient Glows */
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.45;
+        }
+        .orb-1 {
+            width: 280px;
+            height: 280px;
+            background: #e11d48;
+            top: -80px;
+            left: -80px;
+        }
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: #f59e0b;
+            bottom: -100px;
+            right: -80px;
+            opacity: 0.3;
+        }
+
+        /* Progress Bar Pill */
+        .progress-pill {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            padding: 8px 18px;
+            border-radius: 999px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+        .dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            transition: all 0.4s ease;
+        }
+        .dot.active {
+            background: #fbbf24;
+            box-shadow: 0 0 12px #fbbf24;
+        }
+        .track {
+            width: 34px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .track-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f43f5e, #fbbf24);
+            transition: width 0.5s ease;
+        }
+
+        /* Main Container & Card */
+        main {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            border-radius: 26px;
+            padding: 28px 22px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .font-romantic {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(244, 63, 94, 0.15);
+            border: 1px solid rgba(244, 63, 94, 0.4);
+            color: #fda4af;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        .badge-gold {
+            background: rgba(251, 191, 36, 0.15);
+            border-color: rgba(251, 191, 36, 0.45);
+            color: #fde68a;
+        }
+
+        h1.title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+        .subtitle {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        /* Quiz Box */
+        .quiz-box {
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 20px 16px;
+        }
+        .q-emoji {
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+        .q-text {
+            font-size: 17px;
+            font-weight: 600;
+            color: #f8fafc;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+        .option-btn {
+            display: block;
+            width: 100%;
+            padding: 13px 16px;
+            margin-bottom: 10px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #f1f5f9;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .option-btn:last-child {
+            margin-bottom: 0;
+        }
+        .option-btn:hover, .option-btn:active {
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.45), rgba(245, 158, 11, 0.35));
+            border-color: #fbbf24;
+            transform: scale(1.02);
+        }
+
+        /* Primary & Secondary Buttons */
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .btn-primary {
+            padding: 13px 28px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(244, 63, 94, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-primary:hover, .btn-primary:active {
+            transform: scale(1.04);
+            box-shadow: 0 10px 26px rgba(244, 63, 94, 0.65);
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+            color: #0f172a;
+            box-shadow: 0 8px 20px rgba(251, 191, 36, 0.4);
+        }
+        .btn-secondary {
+            padding: 13px 28px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #e2e8f0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .no-msg {
+            min-height: 22px;
+            margin-top: 14px;
+            font-size: 13px;
+            color: #fda4af;
+            font-weight: 500;
+        }
+
+        /* Level 2: Clean Journey Map */
+        .map-stage {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(180deg, #090d1a 0%, #1e293b 65%, #334155 100%);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+        .moon {
+            position: absolute;
+            top: 18px;
+            right: 24px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #fef08a;
+            box-shadow: 0 0 24px rgba(254, 240, 138, 0.8);
+        }
+        .star {
+            position: absolute;
+            color: #fde68a;
+            font-size: 12px;
+            animation: twinkle 2s infinite alternate;
+        }
+        @keyframes twinkle {
+            from { opacity: 0.3; }
+            to { opacity: 1; }
+        }
+        .road-bg {
+            position: absolute;
+            bottom: 42px;
+            left: 20px;
+            right: 20px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+        }
+        .road-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f43f5e, #fbbf24);
+            border-radius: 999px;
+            transition: width 4s ease-out;
+            box-shadow: 0 0 12px #fbbf24;
+        }
+        .milestone {
+            position: absolute;
+            bottom: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(2, 6, 23, 0.75);
+        }
+        .m-2026 {
+            left: 14px;
+            color: #fda4af;
+            border: 1px solid rgba(244, 63, 94, 0.5);
+        }
+        .m-2027 {
+            right: 14px;
+            color: #fde68a;
+            border: 1px solid rgba(251, 191, 36, 0.5);
+        }
+        #coupleAvatar {
+            position: absolute;
+            bottom: 50px;
+            left: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: left 4s ease-out;
+        }
+        .couple-bob {
+            animation: bob 0.6s ease-in-out infinite;
+        }
+        @keyframes bob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .couple-tag {
+            font-size: 10px;
+            font-weight: 600;
+            background: linear-gradient(90deg, #f43f5e, #d97706);
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-top: 2px;
+            white-space: nowrap;
+        }
+
+        /* Level 3: Finale & Rose */
+        .finale-heading {
+            font-family: 'Dancing Script', cursive;
+            font-size: 40px;
+            line-height: 1.15;
+            background: linear-gradient(90deg, #fef08a, #fda4af, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        .rose-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .rose-icon {
+            font-size: 32px;
+            animation: floatRose 2.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px rgba(244, 63, 94, 0.8));
+        }
+        @keyframes floatRose {
+            0%, 100% { transform: translateY(0) rotate(-4deg); }
+            50% { transform: translateY(-5px) rotate(4deg); }
+        }
+        .note-box {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            border-radius: 18px;
+            padding: 18px 16px;
+            margin-bottom: 18px;
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #e2e8f0;
+        }
+        .signature {
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 999px;
+            background: rgba(251, 191, 36, 0.12);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            color: #fde68a;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .contact-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 10px 6px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: transform 0.2s ease;
+        }
+        .contact-btn:active {
+            transform: scale(0.95);
+        }
+        .c-wa { background: rgba(34, 197, 94, 0.2); border-color: rgba(34, 197, 94, 0.45); color: #bbf7d0; }
+        .c-call { background: rgba(59, 130, 246, 0.2); border-color: rgba(59, 130, 246, 0.45); color: #bfdbfe; }
+        .c-ig { background: rgba(244, 63, 94, 0.2); border-color: rgba(244, 63, 94, 0.45); color: #fecdd3; }
+
+        /* Floating Music Player */
+        #musicBtn {
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 15px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            color: #fde68a;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+        }
+        .spin {
+            display: inline-block;
+            animation: spin 3s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <!-- Top Progress Pill -->
+    <div class="progress-pill">
+        <span id="dot1" class="dot active"></span>
+        <div class="track"><div id="bar1" class="track-fill"></div></div>
+        <span id="dot2" class="dot"></span>
+        <div class="track"><div id="bar2" class="track-fill"></div></div>
+        <span id="dot3" class="dot"></span>
+    </div>
+
+    <main>
+        <!-- ================= LEVEL 1: QUIZ ================= -->
+        <section id="level1" class="card">
+            <div class="badge">✨ Level 1 • Quiz For Moto</div>
+
+            <div id="quizWrap">
+                <h1 class="title">Hey Moto! 💖</h1>
+                <p class="subtitle">2027 me entry lene se pehle, Vishal ke 2 funny sawalon ka sahi jawab do!</p>
+
+                <div class="quiz-box">
+                    <div id="qEmoji" class="q-emoji">😂</div>
+                    <div id="qText" class="q-text">Loading...</div>
+                    <div id="optionsList"></div>
+                </div>
+            </div>
+
+            <!-- Final Love Question -->
+            <div id="loveQuestion" class="hidden">
+                <div style="font-size: 52px; margin-bottom: 8px;">🥺❤️</div>
+                <h2 class="font-romantic" style="font-size: 40px; color: #fda4af; margin-bottom: 6px;">
+                    Do you love me still?
+                </h2>
+                <p class="subtitle" style="margin-bottom: 10px;">
+                    (Sach sach batana Moto, 2027 ka gate tabhi khulega!)
+                </p>
+
+                <div class="btn-row">
+                    <button class="btn-primary" onclick="goToLevel2()">YES, Forever! ❤️</button>
+                    <button id="noBtn" class="btn-secondary" onclick="handleNoClick()">No 😒</button>
+                </div>
+                <p id="noMsg" class="no-msg"></p>
+            </div>
+        </section>
+
+        <!-- ================= LEVEL 2: 2026 -> 2027 MAP ================= -->
+        <section id="level2" class="card hidden">
+            <div class="badge badge-gold">🗺️ Level 2 • Our Journey Map</div>
+            <h1 class="font-romantic" style="font-size: 38px; color: #fde68a; margin-bottom: 6px;">
+                2026 Se 2027 Ka Safar
+            </h1>
+            <p class="subtitle">
+                Dekho Moto, hum dono haath thaam kar 2026 ki yaadein lekar 2027 me enter kar rahe hain!
+            </p>
+
+            <div class="map-stage">
+                <div class="moon"></div>
+                <span class="star" style="top: 22px; left: 26px;">✦</span>
+                <span class="star" style="top: 48px; left: 42%; animation-delay: 0.6s;">✨</span>
+                <span class="star" style="top: 28px; left: 68%; animation-delay: 1s;">✦</span>
+
+                <div class="road-bg">
+                    <div id="roadFill" class="road-fill"></div>
+                </div>
+
+                <!-- Couple SVG -->
+                <div id="coupleAvatar">
+                    <div class="couple-bob">
+                        <svg width="56" height="56" viewBox="0 0 100 100" fill="none">
+                            <path d="M50 20 C45 12, 36 12, 36 20 C36 27, 50 35, 50 35 C50 35, 64 27, 64 20 C64 12, 55 12, 50 20Z" fill="#FB7185"/>
+                            <!-- Vishal -->
+                            <circle cx="38" cy="48" r="9" fill="#FDE68A"/>
+                            <path d="M29 46 C29 37, 47 37, 47 46" fill="#0f172a"/>
+                            <rect x="30" y="57" width="16" height="22" rx="6" fill="#38bdf8"/>
+                            <line x1="34" y1="79" x2="34" y2="88" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="42" y1="79" x2="42" y2="88" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+                            <!-- Moto -->
+                            <circle cx="62" cy="50" r="8.5" fill="#FDE68A"/>
+                            <path d="M53 50 C53 37, 71 37, 71 50 L74 63 L50 63 Z" fill="#0f172a"/>
+                            <path d="M51 79 L62 58 L73 79 Z" fill="#f43f5e"/>
+                            <line x1="58" y1="79" x2="58" y2="88" stroke="#FDE68A" stroke-width="3.5" stroke-linecap="round"/>
+                            <line x1="66" y1="79" x2="66" y2="88" stroke="#FDE68A" stroke-width="3.5" stroke-linecap="round"/>
+                            <!-- Holding hands -->
+                            <path d="M46 66 L54 66" stroke="#FDE68A" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <span class="couple-tag">Vishal & Moto</span>
+                </div>
+
+                <span class="milestone m-2026">2026</span>
+                <span class="milestone m-2027">2027 🎉</span>
+            </div>
+
+            <p id="mapText" class="subtitle" style="margin-bottom: 14px;">
+                Ready ho 2027 me saath chalne ke liye? (Bina lade 😂)
+            </p>
+
+            <button id="startMapBtn" class="btn-primary btn-gold" onclick="startJourney()">
+                Start Journey 🚀
+            </button>
+            <button id="toFinaleBtn" class="btn-primary hidden" onclick="goToLevel3()">
+                Open Final Surprise 🎁
+            </button>
+        </section>
+
+        <!-- ================= LEVEL 3: FINALE ================= -->
+        <section id="level3" class="card hidden">
+            <div class="badge badge-gold">🎊 Level 3 • Welcome 2027</div>
+            <h1 class="finale-heading">Happy New Year 2027!</h1>
+
+            <div class="rose-row">
+                <span class="rose-icon">🌹</span>
+                <span class="badge" style="margin: 0;">A Rose For My Moto</span>
+                <span class="rose-icon" style="animation-delay: 0.4s;">🌹</span>
+            </div>
+
+            <div class="note-box">
+                <p style="font-weight: 600; color: #fde68a; margin-bottom: 8px;">
+                    Thank You So Much, Moto...
+                </p>
+                <p>
+                    <strong style="color: #fda4af;">Mujhe chunne ke liye</strong> aur mere 1000 nakhre aur jokes jhelne ke liye dil se shukriya! 😂 2026 tumhare saath sabse special tha, aur 2027 me bhi mera sar khane ke liye sirf tum hi best ho!
+                </p>
+                <p class="font-romantic" style="font-size: 28px; color: #fda4af; margin-top: 10px;">
+                    I Love You Forever! ❤️
+                </p>
+            </div>
+
+            <div class="signature">— Tumhara Vishal 🤍</div>
+
+            <div class="contact-grid">
+                <a class="contact-btn c-wa" href="https://wa.me/919267941477?text=Happy%20New%20Year%202027%20Vishal!%20%E2%9D%A4%EF%B8%8F%20Maine%20tumhara%20surprise%20dekha%20bahut%20pyara%20tha!" target="_blank" rel="noopener">
+                    <span style="font-size: 18px;">💬</span>WhatsApp
+                </a>
+                <a class="contact-btn c-call" href="tel:9267941477">
+                    <span style="font-size: 18px;">📞</span>Call
+                </a>
+                <a class="contact-btn c-ig" href="https://instagram.com/vishal.adcraft.co" target="_blank" rel="noopener">
+                    <span style="font-size: 18px;">📸</span>Instagram
+                </a>
+            </div>
+
+            <div class="btn-row" style="margin-top: 6px;">
+                <button class="btn-secondary" style="padding: 10px 20px; font-size: 13px;" onclick="fireConfetti()">
+                    Fireworks 🎆
+                </button>
+                <button class="btn-primary btn-gold" style="padding: 10px 20px; font-size: 13px;" onclick="resetAll()">
+                    Dobara Khelo 🔄
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Background Music (MP3 + Web Audio Fallback) -->
+    <audio id="bgAudio" loop preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-piano-112191.mp3" type="audio/mpeg">
+    </audio>
+    <button id="musicBtn" onclick="toggleMusic()">
+        <span id="discIcon">🎵</span>
+        <span id="musicLabel">Play Music</span>
+    </button>
+
+    <script>
+        /* ---------- Music Player ---------- */
+        let playing = false;
+        let audioCtx = null;
+        let melodyTimer = null;
+        const bgAudio = document.getElementById('bgAudio');
+        bgAudio.volume = 0.7;
+
+        function startFallback() {
+            if (melodyTimer) return;
+            try {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (!audioCtx) audioCtx = new Ctx();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46];
+                let i = 0;
+                melodyTimer = setInterval(() => {
+                    if (!playing) return;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.value = notes[i % notes.length];
+                    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.55);
+                    i++;
+                }, 480);
+            } catch (e) {}
+        }
+
+        function stopFallback() {
+            if (melodyTimer) {
+                clearInterval(melodyTimer);
+                melodyTimer = null;
+            }
+        }
+
+        function startMusic() {
+            playing = true;
+            document.getElementById('discIcon').classList.add('spin');
+            document.getElementById('musicLabel').innerText = 'Pause';
+            bgAudio.play().then(() => stopFallback()).catch(() => startFallback());
+        }
+
+        function stopMusic() {
+            playing = false;
+            bgAudio.pause();
+            stopFallback();
+            document.getElementById('discIcon').classList.remove('spin');
+            document.getElementById('musicLabel').innerText = 'Play Music';
+        }
+
+        function toggleMusic() {
+            if (playing) stopMusic();
+            else startMusic();
+        }
+
+        /* ---------- Level 1 Quiz ---------- */
+        const quizData = [
+            {
+                emoji: '😂',
+                q: '2026 me sabse zyada drama aur bhookh kisko lagi?',
+                opts: ['Sirf Moto ko 🍕', 'Vishal ko (jhoot!) 🤭', 'Dono pagal hain 💖']
+            },
+            {
+                emoji: '🎁',
+                q: '2027 me Vishal se sabse zyada kya chahiye?',
+                opts: ['Dher saara khana & pyar 🤗', 'Lifetime free sorry pass 😜', 'Sab kuch chahiye! 😘']
+            }
+        ];
+
+        let qIdx = 0;
+
+        function renderQuiz() {
+            if (qIdx < quizData.length) {
+                const item = quizData[qIdx];
+                document.getElementById('qEmoji').innerText = item.emoji;
+                document.getElementById('qText').innerText = item.q;
+                const list = document.getElementById('optionsList');
+                list.innerHTML = '';
+                item.opts.forEach(text => {
+                    const b = document.createElement('button');
+                    b.className = 'option-btn';
+                    b.innerText = text;
+                    b.onclick = () => {
+                        if (!playing) startMusic();
+                        qIdx++;
+                        renderQuiz();
+                    };
+                    list.appendChild(b);
+                });
+            } else {
+                document.getElementById('quizWrap').classList.add('hidden');
+                document.getElementById('loveQuestion').classList.remove('hidden');
+            }
+        }
+        renderQuiz();
+
+        function handleNoClick() {
+            const noBtn = document.getElementById('noBtn');
+            const noMsg = document.getElementById('noMsg');
+            noBtn.style.opacity = '0';
+            noBtn.style.pointerEvents = 'none';
+            noMsg.innerText = 'Oye Moto, jhoot mat bolo! 🥺 2 sec me fir soch lo...';
+            setTimeout(() => {
+                noBtn.style.opacity = '1';
+                noBtn.style.pointerEvents = 'auto';
+                noMsg.innerText = "Ab chupchap 'YES' dabao! 😉";
+            }, 2000);
+        }
+
+        /* ---------- Level 2 Journey ---------- */
+        function goToLevel2() {
+            document.getElementById('level1').classList.add('hidden');
+            document.getElementById('level2').classList.remove('hidden');
+            document.getElementById('bar1').style.width = '100%';
+            document.getElementById('dot2').classList.add('active');
+        }
+
+        function startJourney() {
+            document.getElementById('startMapBtn').classList.add('hidden');
+            document.getElementById('mapText').innerText = '2026 se 2027 ki taraf ja rahe hain... ✨';
+            document.getElementById('roadFill').style.width = '100%';
+            document.getElementById('coupleAvatar').style.left = 'calc(100% - 96px)';
+
+            setTimeout(() => {
+                document.getElementById('mapText').innerText = 'Yayy! Hum 2027 me saath pahunch gaye! 🎉';
+                document.getElementById('toFinaleBtn').classList.remove('hidden');
+                fireConfetti();
+            }, 4000);
+        }
+
+        /* ---------- Level 3 Finale ---------- */
+        function goToLevel3() {
+            document.getElementById('level2').classList.add('hidden');
+            document.getElementById('level3').classList.remove('hidden');
+            document.getElementById('bar2').style.width = '100%';
+            document.getElementById('dot3').classList.add('active');
+            fireConfetti();
+        }
+
+        function fireConfetti() {
+            if (typeof confetti !== 'function') return;
+            confetti({
+                particleCount: 90,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#f43f5e', '#fbbf24', '#fda4af', '#ffffff']
+            });
+        }
+
+        /* ---------- Reset ---------- */
+        function resetAll() {
+            qIdx = 0;
+            document.getElementById('quizWrap').classList.remove('hidden');
+            document.getElementById('loveQuestion').classList.add('hidden');
+            document.getElementById('noMsg').innerText = '';
+            renderQuiz();
+
+            document.getElementById('roadFill').style.width = '0%';
+            document.getElementById('coupleAvatar').style.left = '14px';
+            document.getElementById('startMapBtn').classList.remove('hidden');
+            document.getElementById('toFinaleBtn').classList.add('hidden');
+            document.getElementById('mapText').innerText = 'Ready ho 2027 me saath chalne ke liye? (Bina lade 😂)';
+
+            document.getElementById('bar1').style.width = '0%';
+            document.getElementById('bar2').style.width = '0%';
+            document.getElementById('dot2').classList.remove('active');
+            document.getElementById('dot3').classList.remove('active');
+
+            document.getElementById('level3').classList.add('hidden');
+            document.getElementById('level2').classList.add('hidden');
+            document.getElementById('level1').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
